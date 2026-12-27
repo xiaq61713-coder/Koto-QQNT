@@ -1,0 +1,50 @@
+[
+  {
+    "file": "comtypes-1.5.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/89/dc/818b43a6766800973e1611aeaff55e20cb38e36f3c499db1795838675f44/comtypes-1.5.0-py3-none-any.whl",
+    "sha256": "c648ed3b243b1eb3b7cb893a873d1b35104ca1c8922061f4b1efafeb255bacb5",
+    "size": 325563
+  },
+  {
+    "file": "ctranslate2-4.9.3-cp313-cp313-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/05/05/bb0ea7944121f9d5731958ba7ea882c0ae03c1d54e181dbeaf03b72dc7f1/ctranslate2-4.9.3-cp313-cp313-win_amd64.whl",
+    "sha256": "09aa8b2d1f910c7653496a4e1ab4b4f7ffa9b882715b3d41497db241b6389e43",
+    "size": 23111481
+  },
+  {
+    "file": "numpy-2.5.5-cp313-cp313-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/45/74/bb9161943fb65caf24e4bb04c788f5c7815e6cb78ac595e7f46781033c82/numpy-2.5.5-cp313-cp313-win_amd64.whl",
+    "sha256": "e0608d1585557b68dcb6a70a41654f7536567960afad79d91752d2863b242b68",
+    "size": 12573354
+  },
+  {
+    "file": "pyside6_essentials-6.9.3-cp39-abi3-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/a0/52/b558c79bc32310361a37d1e894c2251a3557daec380be5f6d2a9223e8ef3/pyside6_essentials-6.9.3-cp39-abi3-win_amd64.whl",
+    "sha256": "21f98077c135864473089e59a6a0bd828e64c6644b3dd7267b102da4a2ee8f21",
+    "size": 73593457
+  },
+  {
+    "file": "pyyaml-6.0.5-cp313-cp313-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/03/5e/5d53fea63184b75c8feac06df4c6ac13b63df5210fbcd1dbc73a99e4e726/pyyaml-6.0.5-cp313-cp313-win_amd64.whl",
+    "sha256": "3070a496f8da53a60a49c809704bb9114f12ddada9eac7c5adabf7b41dd62230",
+    "size": 154876
+  },
+  {
+    "file": "sentencepiece-0.2.3-cp313-cp313-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/a3/39/41b3c56beb8ced46bfb346a638ca588741fcd10b6e1143d9143787e1c66d/sentencepiece-0.2.3-cp313-cp313-win_amd64.whl",
+    "sha256": "84e9def430ca8cc848b84adb304ffb77bff151cfc7dc66eb881f0385258f536b",
+    "size": 1655543
+  },
+  {
+    "file": "shiboken6-6.9.3-cp39-abi3-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/50/be/f6bb3fc89623dd01ac67cd6be357e585ea5081536b275008b6c8d6fa7c28/shiboken6-6.9.3-cp39-abi3-win_amd64.whl",
+    "sha256": "f1498176d2d5bcade7d662e1fc5143980fb008b6c78b966289d29a4ae86cd0c6",
+    "size": 1166242
+  },
+  {
+    "file": "windows_capture-2.0.1-cp39-abi3-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/6c/02/cdb3c75e60863e94fbd53c2b3607e61af5d464a4f9301e45897fcb08dbfa/windows_capture-2.0.1-cp39-abi3-win_amd64.whl",
+    "sha256": "209c2318e2168802b9afd1005e99499639e8835e71a1e188a3ddc77c7ccc3f04",
+    "size": 229121
+  }
+]
