@@ -1,0 +1,51 @@
+{
+  "id": "ooeoeo/opus-mt-tc-big-zh-ja-ct2-float16",
+  "sha": "05a6c5286b39102a6ef0f76155f7728f4723e5b0",
+  "siblings": [
+    {
+      "rfilename": "README.md",
+      "blobId": "bc2a4ccc612d5225cfa3d0deeac27676cdf028b9",
+      "size": 837
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "8bd04aedb22d96036248d689d6dade821fb05876",
+      "size": 223
+    },
+    {
+      "rfilename": "model.bin",
+      "blobId": "3dc590968b2a6e610a86d8f60ed4ae31ed004492",
+      "size": 420423239,
+      "lfs": {
+        "sha256": "dcf98b1a54940bee807d34e35a054176206c6f812ba492fdd532b27664967dce",
+        "size": 420423239,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "shared_vocabulary.json",
+      "blobId": "84154d9d6b1fa18d5c364d91774d810fb0b46319",
+      "size": 725639
+    },
+    {
+      "rfilename": "source.spm",
+      "blobId": "98843724d46067762733954be056636c54a2dc55",
+      "size": 719585,
+      "lfs": {
+        "sha256": "ccc8f70bef6e04fc6a57119b2a4a59556d5c5b9f9f04b88be2f0656c6d7d192d",
+        "size": 719585,
+        "pointerSize": 131
+      }
+    },
+    {
+      "rfilename": "target.spm",
+      "blobId": "4f292b321439eb6114339946fe46e7357faf67cd",
+      "size": 802604,
+      "lfs": {
+        "sha256": "04bcec8d949fc7b2aacc38e428f297160457b373f3f85ad7c8faf391138d937b",
+        "size": 802604,
+        "pointerSize": 131
+      }
+    }
+  ]
+}

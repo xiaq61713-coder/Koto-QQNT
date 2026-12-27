@@ -1,2 +1,78 @@
-# Koto-QQNT
-Windows QQ NT 日语阅读实验与源码存档。聊天文字可以翻译成日语，但外部阅读层无法完整保留原版 QQ 的交互体验。项目已停更。
+# Koto · QQ 日语阅读
+
+**项目已停更，个人自用终版为 1.18。** 这是 Windows QQ NT 上的一次日语沉浸阅读实验。朋友照常发中文，我想直接看到日语，回复仍由自己决定。
+
+> 唯一希望用户察觉的变化，是聊天文字变成了日语。其余操作应该和使用原版 QQ 完全一样。
+
+**这个目标没有实现。** Koto 可以翻译文字，但外部程序无法让 QQ 在同一条原消息上替换文字、重新排版并保留全部交互。译文从一行变成三行，下一条气泡在 Koto 和 QQ 中的位置就不再相同。用户点一下转发，程序还得找回下层的原消息。即使翻译零延迟，这一步也不会消失。
+
+[完整项目复盘](POSTMORTEM.md) · [GitHub Gist 与修订记录](https://gist.github.com/xiaq61713-coder/6654c7f389548dbebc53bb2c536a4118) · [终版操作说明](outputs/日语阅读使用说明.txt)
+
+## 从哪一版开始读
+
+下表按探索顺序排列。不同分支的版本号各自独立。只想研究最后的做法，请从 [KotoStream.pyw](outputs/Koto/KotoStream.pyw) 开始。
+
+| 阶段 | 程序入口 | 得到的结果和限制 |
+| --- | --- | --- |
+| 最初的监听与翻译 | [Koto.pyw](outputs/Koto/Koto.pyw) | 读取当前页面，比较前后快照，无法保证观察到每个到达事件 |
+| 独立镜像 2.5 | [Koto2.pyw](outputs/Koto/Koto2.pyw) | 尝试同步左栏、未读、后台阅读和回复。缓存能快速展示旧列表，点开会话仍可能要翻页 |
+| 原生模式 2.8 | [KotoNative.pyw](outputs/Koto/KotoNative.pyw) | 透明层逐条覆盖气泡，快速滚动时坐标滞后，长译文放不下 |
+| 图形原型 | [prism.py](outputs/Koto/prism.py) | 捕获 QQ 窗口，使用 OpenCV 匹配字形并预译。部分露出的文字仍可能无法匹配 |
+| 日语阅读 1.18 | [KotoStream.pyw](outputs/Koto/KotoStream.pyw) | 由 Koto 重排消息，QQ 负责会话列表、编辑和发送。历史、媒体和浮层需要跨窗口协调 |
+
+### 终版的代码路径
+
+- [qq_access.py](outputs/Koto/qq_access.py) 和 [stream_source.py](outputs/Koto/stream_source.py) 从 Windows UI Automation 读取聊天区，检查会话、消息标识和页间顺序。翻历史时可能暂时滚动下层 QQ。
+- [stream_identity.py](outputs/Koto/stream_identity.py) 判断发言方向。[stream_text.py](outputs/Koto/stream_text.py) 处理提及和短句，[stream_translate.py](outputs/Koto/stream_translate.py) 管理本地模型队列。
+- [stream_view.py](outputs/Koto/stream_view.py) 负责阅读、滚动和窗口跟随。图片预览经过 [stream_capture.py](outputs/Koto/stream_capture.py)，媒体和文件摘要见 [stream_cards.py](outputs/Koto/stream_cards.py)。
+- [stream_popups.py](outputs/Koto/stream_popups.py) 识别表情、成员候选等面板并让出区域。[stream_merge.py](outputs/Koto/stream_merge.py) 在调用 QQ 合并转发前核对选择。
+
+## 从源码运行
+
+这是源码存档，未附带 QQ、第三方运行库、模型、私人头像、真实聊天数据、账号配置或编译好的安装包。使用机器为 Windows x64、CPython 3.13 和当时的桌面 QQ NT。其他 QQ 版本、缩放和显示器布局可能不兼容。
+
+### 1. 安装依赖
+
+在仓库根目录运行 PowerShell。依赖按原程序的相对路径安装，命令适用于干净的源码目录。
+
+```powershell
+py -3.13 -m pip install --target outputs/Koto/lib -r requirements.txt
+py -3.13 -m pip install --target outputs/Koto/graphics --no-deps windows-capture==2.0.1 opencv-python-headless==5.1.0.95
+```
+
+图形模块复用第一步安装的 NumPy。图形原型使用无界面版 OpenCV，图片辅助程序直接读取 `graphics/windows_capture/windows_capture.pyd`。版本按当时的机器记录。启动脚本使用隔离模式，单独装到其他虚拟环境可能不会被读到。
+
+### 2. 准备本地中译日模型
+
+在空的 `outputs/Koto/model` 目录上操作。先查阅 [OPUS-MT 原模型](https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-zh-ja) 和 [CTranslate2 转换版](https://huggingface.co/ooeoeo/opus-mt-tc-big-zh-ja-ct2-float16) 的说明和许可。仅在准备模型时需要联网。脚本按 [指定版本和文件校验值](work/model-files.json) 获取六个文件，再按原实验的方式在本机量化。
+
+```powershell
+py -3.13 work/download.py
+if ($LASTEXITCODE -ne 0) { throw "Model download failed" }
+py -3.13 work/small.py
+if ($LASTEXITCODE -ne 0) { throw "Model conversion failed" }
+Copy-Item -LiteralPath work/int8/model.bin -Destination outputs/Koto/model/model.bin -Force
+```
+
+最后一条命令仅将刚下载的浮点权重替换为上一步产生的 int8 权重。也可以直接将准备好的兼容模型放入该目录。保留 `config.json`、`shared_vocabulary.json`、`source.spm` 和 `target.spm`。
+
+终版还可选用 [stream_hy.py](outputs/Koto/stream_hy.py) 的 HY-MT1.5-1.8B Q4_K_M 路径，依赖本机 llama.cpp、特定文件大小和 Vulkan 设备。运行器与模型对应 `%LOCALAPPDATA%\KotoQQMirror\hy-mt\runtime\llama-server.exe` 和其上一级目录中的 `HY-MT1.5-1.8B-Q4_K_M.gguf`。未安装时使用 OPUS。仓库不分发上述资源。
+
+### 3. 使用与测试
+
+先打开 QQ 并停在聊天页，再启动一个模式。推荐终版。
+
+```powershell
+py -3.13 -B -I outputs/Koto/KotoStream.pyw
+```
+
+也可双击 `outputs/启动日语阅读.cmd`。顶部返回箭头可切回 QQ，托盘 K 可恢复或退出。最小化、退到托盘或无法确定当前会话时，停止读取新内容。其他入口详见 [独立镜像](outputs/独立镜像说明.txt)、[原生模式](outputs/使用说明.txt)、[图形原型](outputs/图形原型说明.txt)。
+
+在可交互的 Windows 桌面运行 `py -3.13 run_tests.py` 可执行终版的 25 组回归脚本。建议先退出 QQ 和 Koto，避免已有窗口影响测试。脚本使用临时用户数据目录，部分测试短暂显示窗口，在 `work/` 生成模拟界面图片。另有三份原型与窗口实验脚本，单独保留，不计入终版测试。测试通过不能证明其他 QQ 版本兼容或能接收每一条消息。
+
+## 操作与隐私边界
+
+- 阅读版依赖 QQ 已加载的界面，无法提供完整的消息备份。昵称、发言方向和译文可能出错，操作前核对原文。图片预览和多选核对会临时捕获 QQ 窗口图像。
+- 终版输入和发送交给官方 QQ。**旧独立镜像有实际切换会话、移动 QQ 窗口和发送原文的能力**。定位原消息、播放语音和切换聊天可能改变阅读位置或已读状态。
+- 设置和缓存可能保存在 `%LOCALAPPDATA%\KotoQQMirror` 和程序目录。加密缓存可能包含原文、译文和会话信息。不要将这些文件、真实截图或运行日志提交到公开仓库。
+- 本项目与腾讯无隶属关系。保留官方客户端不代表已获官方支持或对账号风险有保证。这里公开的是源码和失败经验，未授予额外的软件许可，第三方资源适用各自的许可。
